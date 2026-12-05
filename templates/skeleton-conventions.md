@@ -41,6 +41,9 @@ time.
   warnings` gate.
 - Every fill unit sweeps the markers of the bodies it landed rather than
   waiting for the compiler to demand it.
+- Keep handoff instructions in the assignment brief. Remove temporary notes
+  when filling their assigned hole. Other holes and published contract docs
+  stay intact.
 - The holes themselves are tracked by <`clippy::todo` at warn during the
   fill phase, denied at completion / `grep -rn 'todo!(' src/`, baselined
   at the skeleton commit>. `todo!()` is a diverging panic and the lint is

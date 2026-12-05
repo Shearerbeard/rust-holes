@@ -9,6 +9,9 @@ this file, record `copied from rust-holes@<sha>` in the copy, where
 Select one block for a worker without skill access. Fill its assignment
 fields from the approved spec. For a skill-capable worker, send the
 assignment fields and name the skill to load instead of copying the block.
+If permanent comments are in scope and the skill is installed, load
+`code-comments` with the `skill` tool. For a worker without skill access,
+quote only the applicable guidance in the assignment.
 On a boardkit board, `boardkit dispatch-brief <card-id>` supplies the card
 and its contract. Include that brief or stage it at a readable path in the
 worker's worktree and name the path in the kickoff.
@@ -122,27 +125,32 @@ worker's worktree and name the path in the kickoff.
 > 1. Fill only the bodies named in this brief: <list>. Do not change any
 >    signature, derive, or type. A signature change means the skeleton was
 >    wrong; stop and report it to the coordinator rather than editing it.
-> 2. Remove each filled function's `#[expect(unused_variables, ...)]`
->    marker by hand. Do not wait for the compiler to ask: a body that
->    still ignores one of its arguments keeps the expectation fulfilled
->    and the marker silent.
-> 3. Spec-derived tests covering these bodies are committed and already
+> 2. Remove each filled function's `#[expect(unused_variables, ...)]` marker
+>    by hand, including older-toolchain fallback and tracking comment. Sweep
+>    assigned module-level lint markers as the surface goes live. Do not wait
+>    for the compiler; a marker may remain silent while its lint is fulfilled.
+>    An obvious fill needs no new comment.
+> 3. Remove explicitly temporary notes attached to the assigned hole.
+>    Preserve other holes and durable value, unit, and published-contract
+>    documentation. Put handoff in this brief, not a new annotation; temporary
+>    notes and lint reasons need no permanent-prose polish.
+> 4. Spec-derived tests covering these bodies are committed and already
 >    failing. Behavioral tests apply even without a rendered artifact.
 >    Your unit is done when its named tests pass; run snapshot tests with
 >    auto-acceptance disabled.
-> 4. Do not add, edit, or re-accept a snapshot. A golden that seems wrong
+> 5. Do not add, edit, or re-accept a snapshot. A golden that seems wrong
 >    is a finding to report, not a file to update.
-> 5. Green means: `cargo clippy --workspace --all-targets -- -D warnings
+> 6. Green means: `cargo clippy --workspace --all-targets -- -D warnings
 >    -A clippy::todo` (drop the `-A` only when no authorized holes remain
 >    under this command's scope),
 >    `cargo fmt --check` (the `+nightly` form only where the repo pins
 >    nightly rustfmt options), and the named tests passing.
-> 6. Do not change the supplied tests or expected results. The test owner
+> 7. Do not change the supplied tests or expected results. The test owner
 >    derives them from the spec and supplies discriminating evidence for
 >    critical limits, exclusions and conversions. Report a suspected oracle
 >    defect to the coordinator for test-owner disposition instead of making
 >    the implementation and test agree.
-> 7. Mechanically check that no `todo!()` remains in the completed assigned
+> 8. Mechanically check that no `todo!()` remains in the completed assigned
 >    body scope. Account separately for authorized holes elsewhere; green
 >    tests alone do not establish completion. Return the changes and check
 >    evidence to the coordinator for implementation review.

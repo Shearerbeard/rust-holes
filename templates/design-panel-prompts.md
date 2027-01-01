@@ -47,6 +47,10 @@ packet paths before dispatch.
 > 7. **Field visibility:** public fields are allowed only where every
 >    field is itself a validated type. A struct with a cross-field
 >    invariant and public fields is a finding.
+>    Trace the rule through a constructor and an update. Can a caller
+>    break it using only the proposed signatures? Show the calls. If
+>    callers must repeat a check, identify where the type could enforce
+>    it once and which valid combinations the repair must preserve.
 >
 > **Logic and seams questions:**
 >
